@@ -16,6 +16,8 @@ jobs:
       - name: Generate & Build Native WebView App
         run: |
           mkdir -p app/src/main/java/com/spotcam/app
+          SCHEMA="http://schemas.""android.com"
+          SITE="https://spotcam.""base44.app"
           cat << 'EOF' > settings.gradle
           rootProject.name = "SpotCam"
           include ':app'
@@ -41,8 +43,8 @@ jobs:
               }
           }
           EOF
-          cat << 'EOF' > app/src/main/AndroidManifest.xml
-          <manifest xmlns:android="http://android.com">
+          cat << EOF > app/src/main/AndroidManifest.xml
+          <manifest xmlns:android="$SCHEMA">
               <uses-permission android:name="android.permission.INTERNET" />
               <application android:label="SpotCam" android:theme="@android:style/Theme.NoTitleBar">
                   <activity android:name=".MainActivity" android:exported="true">
@@ -54,7 +56,7 @@ jobs:
               </application>
           </manifest>
           EOF
-          cat << 'EOF' > app/src/main/java/com/spotcam/app/MainActivity.java
+          cat << EOF > app/src/main/java/com/spotcam/app/MainActivity.java
           package com.spotcam.app;
           import android.app.Activity;
           import android.os.Bundle;
@@ -68,7 +70,7 @@ jobs:
                   wv.getSettings().setJavaScriptEnabled(true);
                   wv.getSettings().setDomStorageEnabled(true);
                   wv.setWebViewClient(new WebViewClient());
-                  wv.loadUrl("https://spotcam.base44.app");
+                  wv.loadUrl("$SITE");
                   setContentView(wv);
               }
           }
@@ -78,6 +80,8 @@ jobs:
         with:
           name: SpotCam-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
+
 
 
 
