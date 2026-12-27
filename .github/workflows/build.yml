@@ -68,7 +68,7 @@ jobs:
                   wv.getSettings().setJavaScriptEnabled(true);
                   wv.getSettings().setDomStorageEnabled(true);
                   wv.setWebViewClient(new WebViewClient());
-                  wv.loadUrl("https://base44.app");
+                  wv.loadUrl("https://spotcam.base44.app");
                   setContentView(wv);
               }
           }
